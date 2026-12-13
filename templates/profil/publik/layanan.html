@@ -1,0 +1,49 @@
+{% extends "profil/publik/base_publik.html" %}
+{% block judul %}Layanan — {{ p.nama_perusahaan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pub-eyebrow">Solusi Logistik</span>
+    <h1>Layanan &amp; Produk</h1>
+    <p>Rangkaian layanan pengiriman, pergudangan, dan distribusi terintegrasi untuk kebutuhan bisnis Anda.</p>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap">
+    {% if layanan %}
+    <div class="pub-grid-2">
+      {% for x in layanan %}
+      <article class="pub-kartu">
+        <div class="pub-ikon-kotak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <span class="pub-tag">{{ x.kategori }}</span>
+        <h3>{{ x.judul }}</h3>
+        <p>{{ x.ringkasan }}</p>
+        {% if x.deskripsi %}<p>{{ x.deskripsi }}</p>{% endif %}
+        <div class="pub-kartu-bawah">
+          <a href="{% url 'profil:hubungi_publik' %}?layanan={{ x.judul|urlencode }}">Minta penawaran layanan ini →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Belum ada layanan yang ditayangkan.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="pub-cta-band">
+  <div class="wrap pub-cta-kotak">
+    <div>
+      <h2>Butuh kombinasi rute khusus atau layanan kontrak?</h2>
+      <p>Kirimkan kebutuhan pengiriman Anda, kami bantu susun skema layanan paling efisien.</p>
+    </div>
+    <div class="pub-cta-aksi">
+      <a class="pub-btn putih" href="{% url 'profil:hubungi_publik' %}">Konsultasi Gratis</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

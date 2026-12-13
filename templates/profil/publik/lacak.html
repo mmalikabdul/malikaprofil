@@ -1,0 +1,94 @@
+{% extends "profil/publik/base_publik.html" %}
+{% block judul %}Lacak Pengiriman — {{ p.nama_perusahaan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pub-eyebrow">Layanan Tracking 24/7</span>
+    <h1>Lacak Pengiriman &amp; Status Kargo</h1>
+    <p>Pantau posisi armada darat, kontainer laut, maupun kiriman rantai dingin Anda secara transparan.</p>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap-sempit">
+    <div class="pub-kartu">
+      <h3>Cek Nomor Resi / AWB</h3>
+      <p>Masukkan nomor resi yang tertera pada dokumen pengiriman Anda.</p>
+      <form class="pub-lacak-form" method="get" action="{% url 'profil:lacak_publik' %}">
+        <label class="sr" for="resi-input">Nomor resi</label>
+        <input id="resi-input" type="search" name="resi" value="{{ resi }}" placeholder="Contoh: MLL-2026-001" required>
+        <button class="pub-btn" type="submit">Lacak Sekarang</button>
+      </form>
+      {% if contoh_resi %}
+      <div class="pub-chip-baris">
+        <span>Nomor resi contoh:</span>
+        {% for r in contoh_resi %}
+        <a class="pub-chip" href="{% url 'profil:lacak_publik' %}?resi={{ r|urlencode }}">{{ r }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    {% if tidak_ditemukan %}
+    <div class="pub-alert galat" role="alert">
+      Nomor resi <strong>{{ resi }}</strong> tidak ditemukan. Periksa kembali penulisan resi atau hubungi tim operasional kami.
+    </div>
+    {% endif %}
+
+    {% if hasil %}
+    <article class="pub-kartu">
+      <div class="pub-lacak-kepala">
+        <div>
+          <span class="pub-tag">{{ hasil.layanan }}</span>
+          <h2>Resi {{ hasil.nomor_resi }}</h2>
+        </div>
+        <span class="pub-eyebrow">{{ hasil.get_status_display }}</span>
+      </div>
+
+      <div class="pub-grid-2">
+        <div>
+          <strong>Asal / Pengirim</strong>
+          <p>{{ hasil.pengirim }}</p>
+        </div>
+        <div>
+          <strong>Tujuan / Penerima</strong>
+          <p>{{ hasil.penerima }}</p>
+        </div>
+        <div>
+          <strong>Lokasi Terkini</strong>
+          <p>{{ hasil.lokasi_terkini|default:"Dalam pembaruan operasional" }}</p>
+        </div>
+        <div>
+          <strong>Estimasi Tiba</strong>
+          <p>{{ hasil.estimasi_tiba|default:"Sesuai jadwal layanan" }}</p>
+        </div>
+      </div>
+
+      {% with t=hasil.tahap_aktif %}
+      <div class="pub-progres" aria-label="Tahap pengiriman">
+        <div class="pub-tahap{% if t >= 1 %} selesai{% endif %}"><strong>01</strong>Diterima</div>
+        <div class="pub-tahap{% if t >= 2 %} selesai{% endif %}"><strong>02</strong>Muat</div>
+        <div class="pub-tahap{% if t >= 3 %} selesai{% endif %}"><strong>03</strong>Perjalanan</div>
+        <div class="pub-tahap{% if t >= 4 %} selesai{% endif %}"><strong>04</strong>Transit</div>
+        <div class="pub-tahap{% if t >= 5 %} selesai{% endif %}"><strong>05</strong>Terkirim</div>
+      </div>
+      {% endwith %}
+
+      {% if hasil.daftar_riwayat %}
+      <h3>Linimasa Perjalanan</h3>
+      <ol class="pub-lini">
+        {% for r in hasil.daftar_riwayat %}
+        <li>
+          {% if r.waktu %}<div class="pub-lini-waktu">{{ r.waktu }}</div>{% endif %}
+          {% if r.lokasi %}<div class="pub-lini-lokasi">{{ r.lokasi }}</div>{% endif %}
+          <p class="pub-lini-ket">{{ r.ket }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </article>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

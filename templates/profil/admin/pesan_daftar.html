@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block judul %}Pesan masuk{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Pesan masuk &amp; permintaan penawaran</h1>
+    <p class="sub">{{ baru_jml }} pesan baru menunggu tindak lanjut</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:pesan_ekspor' %}">Ekspor Excel</a>
+  </div>
+</div>
+<nav class="tab-filter" aria-label="Filter status pesan">
+  <a href="{% url 'profil:pesan_daftar' %}"{% if not st %} class="aktif"{% endif %}>Semua</a>
+  <a href="{% url 'profil:pesan_daftar' %}?status=baru"{% if st == 'baru' %} class="aktif"{% endif %}>Baru ({{ baru_jml }})</a>
+  <a href="{% url 'profil:pesan_daftar' %}?status=diproses"{% if st == 'diproses' %} class="aktif"{% endif %}>Diproses</a>
+  <a href="{% url 'profil:pesan_daftar' %}?status=selesai"{% if st == 'selesai' %} class="aktif"{% endif %}>Selesai</a>
+</nav>
+{% if halaman.object_list %}
+<div class="kartu tabel-wadah">
+  <table>
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Pengirim</th>
+        <th>Layanan diminati</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for x in halaman %}
+      <tr>
+        <td class="nowrap">{{ x.dibuat|date:"d M Y H:i" }}</td>
+        <td>
+          <strong><a href="{% url 'profil:pesan_rinci' x.pk %}">{{ x.nama }}</a></strong>
+          {% if x.perusahaan %}<div class="sub">{{ x.perusahaan }}</div>{% endif %}
+        </td>
+        <td>{{ x.layanan|default:"—" }}</td>
+        <td class="nowrap">
+          {% if x.status == 'baru' %}
+            <span class="lencana lencana-peringatan">Baru</span>
+          {% elif x.status == 'diproses' %}
+            <span class="lencana">Diproses</span>
+          {% else %}
+            <span class="lencana lencana-sukses">Selesai</span>
+          {% endif %}
+        </td>
+        <td class="nowrap">
+          <a class="btn kecil" href="{% url 'profil:pesan_rinci' x.pk %}">Rinci</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "_paginasi.html" %}
+{% else %}
+<div class="kosong">
+  <p>Belum ada pesan{% if st %} dengan status “{{ st }}”{% endif %}.</p>
+  {% if st %}<a class="btn" href="{% url 'profil:pesan_daftar' %}">Tampilkan semua pesan</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

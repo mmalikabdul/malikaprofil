@@ -1,0 +1,85 @@
+{% extends "profil/publik/base_publik.html" %}
+{% load static %}
+{% block judul %}Tentang Kami — {{ p.nama_perusahaan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pub-eyebrow">Profil Perusahaan</span>
+    <h1>Tentang {{ p.nama_perusahaan }}</h1>
+    <p>{{ p.tagline }}</p>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap pub-split">
+    <div class="pub-prosa">
+      <span class="pub-eyebrow">Latar Belakang</span>
+      <h2>Mitra operasional yang tumbuh bersama rantai pasok nasional</h2>
+      {% if p.tentang %}
+      {{ p.tentang|linebreaks }}
+      {% else %}
+      <p>{{ p.deskripsi_singkat }}</p>
+      {% endif %}
+    </div>
+    <div class="pub-split-foto">
+      <img src="{% static 'img/armada-distribusi.jpg' %}" alt="Armada distribusi {{ p.nama_perusahaan }} di dermaga muat" width="1024" height="768" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="pub-sec lembut">
+  <div class="wrap pub-grid-2">
+    <div class="pub-kartu">
+      <span class="pub-tag">Visi</span>
+      <h3>Arah jangka panjang</h3>
+      <p>{{ p.visi|default:"Menjadi mitra logistik pilihan utama yang handal di seluruh Indonesia." }}</p>
+    </div>
+    <div class="pub-kartu">
+      <span class="pub-tag">Misi</span>
+      <h3>Komitmen operasional harian</h3>
+      {% if p.daftar_misi %}
+      <ul class="pub-misi">
+        {% for m in p.daftar_misi %}<li>{{ m }}</li>{% endfor %}
+      </ul>
+      {% else %}
+      <p>Menjaga ketepatan waktu, keamanan muatan, dan keterbukaan informasi pada setiap pengiriman.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap">
+    <div class="pub-grid-3">
+      <div class="pub-kartu">
+        <span class="pub-tag">Rekam Jejak</span>
+        <h3>{{ p.angka_1_nilai }}</h3>
+        <p>{{ p.angka_1_label }}</p>
+      </div>
+      <div class="pub-kartu">
+        <span class="pub-tag">Jangkauan</span>
+        <h3>{{ p.angka_2_nilai }}</h3>
+        <p>{{ p.angka_2_label }}</p>
+      </div>
+      <div class="pub-kartu">
+        <span class="pub-tag">Kinerja</span>
+        <h3>{{ p.angka_3_nilai }}</h3>
+        <p>{{ p.angka_3_label }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pub-cta-band">
+  <div class="wrap pub-cta-kotak">
+    <div>
+      <h2>Ingin mengenal fasilitas atau menjadwalkan kunjungan gudang?</h2>
+      <p>Tim kami terbuka untuk diskusi langsung bersama tim pengadaan dan operasional perusahaan Anda.</p>
+    </div>
+    <div class="pub-cta-aksi">
+      <a class="pub-btn putih" href="{% url 'profil:hubungi_publik' %}">Hubungi Tim Kami</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

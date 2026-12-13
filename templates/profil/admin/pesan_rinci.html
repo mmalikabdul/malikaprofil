@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block judul %}Pesan dari {{ x.nama }}{% endblock %}
+{% block isi %}
+<p class="remah"><a href="{% url 'profil:pesan_daftar' %}">Pesan masuk</a> › {{ x.nama }}</p>
+<div class="kepala">
+  <div>
+    <h1>{{ x.nama }}</h1>
+    <p class="sub">Diterima {{ x.dibuat|date:"d M Y H:i" }}{% if x.perusahaan %} · {{ x.perusahaan }}{% endif %}</p>
+  </div>
+  <div class="aksi">
+    {% if x.status == 'baru' %}
+      <span class="lencana lencana-peringatan">Baru</span>
+    {% elif x.status == 'diproses' %}
+      <span class="lencana">Diproses</span>
+    {% else %}
+      <span class="lencana lencana-sukses">Selesai</span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="kartu">
+    <h2>Rincian pengirim &amp; isi pesan</h2>
+    <dl class="rincian">
+      <dt>Nama</dt><dd>{{ x.nama }}</dd>
+      <dt>Perusahaan</dt><dd>{{ x.perusahaan|default:"—" }}</dd>
+      <dt>Email</dt><dd>{% if x.email %}<a href="mailto:{{ x.email }}">{{ x.email }}</a>{% else %}—{% endif %}</dd>
+      <dt>WhatsApp</dt><dd>{{ x.whatsapp|default:"—" }}</dd>
+      <dt>Layanan</dt><dd>{{ x.layanan|default:"—" }}</dd>
+      <dt>Isi pesan</dt><dd><p class="teks-pra">{{ x.pesan }}</p></dd>
+    </dl>
+  </section>
+
+  <section class="kartu">
+    <h2>Tindak lanjut tim</h2>
+    {% if request.keanggotaan.peran != 'pembaca' %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "_form.html" %}
+      <div class="aksi">
+        <button class="btn utama">Simpan tindak lanjut</button>
+        <a class="btn" href="{% url 'profil:pesan_daftar' %}">Kembali</a>
+      </div>
+    </form>
+    {% else %}
+    <dl class="rincian">
+      <dt>Status</dt><dd>{{ x.get_status_display }}</dd>
+      <dt>Catatan</dt><dd><p class="teks-pra">{{ x.catatan_admin|default:"Belum ada catatan." }}</p></dd>
+    </dl>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

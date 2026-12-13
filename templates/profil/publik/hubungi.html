@@ -1,0 +1,109 @@
+{% extends "profil/publik/base_publik.html" %}
+{% block judul %}Hubungi Kami — {{ p.nama_perusahaan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pub-eyebrow">Kontak &amp; Penawaran</span>
+    <h1>Hubungi Kami</h1>
+    <p>Sampaikan rute pengiriman, kebutuhan pergudangan, atau pertanyaan kerja sama. Tim kami membalas pada hari kerja.</p>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap pub-grid-2">
+    <div class="pub-kartu">
+      <h3>Kirim Pesan atau Minta Penawaran</h3>
+      {% if terkirim %}
+      <div class="pub-alert sukses" role="status">Terima kasih! Pesan Anda sudah kami terima dan masuk ke tim operasional kami.</div>
+      {% endif %}
+      {% if form.non_field_errors %}
+      <div class="pub-alert galat" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+      {% endif %}
+      <form method="post" class="pub-form" novalidate>
+        {% csrf_token %}
+        <div class="pub-form-dua">
+          <div class="pub-field">
+            <label for="{{ form.nama.id_for_label }}">{{ form.nama.label }}</label>
+            {{ form.nama }}
+            {% for e in form.nama.errors %}<span class="pub-galat">{{ e }}</span>{% endfor %}
+          </div>
+          <div class="pub-field">
+            <label for="{{ form.perusahaan.id_for_label }}">{{ form.perusahaan.label }}</label>
+            {{ form.perusahaan }}
+          </div>
+        </div>
+        <div class="pub-form-dua">
+          <div class="pub-field">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% for e in form.email.errors %}<span class="pub-galat">{{ e }}</span>{% endfor %}
+          </div>
+          <div class="pub-field">
+            <label for="{{ form.whatsapp.id_for_label }}">{{ form.whatsapp.label }}</label>
+            {{ form.whatsapp }}
+          </div>
+        </div>
+        <div class="pub-field">
+          <label for="{{ form.layanan.id_for_label }}">{{ form.layanan.label }}</label>
+          {{ form.layanan }}
+        </div>
+        <div class="pub-field">
+          <label for="{{ form.pesan.id_for_label }}">{{ form.pesan.label }}</label>
+          {{ form.pesan }}
+          {% for e in form.pesan.errors %}<span class="pub-galat">{{ e }}</span>{% endfor %}
+        </div>
+        <div class="jebakan" aria-hidden="true">{{ form.situs.label_tag }}{{ form.situs }}</div>
+        <div><button class="pub-btn" type="submit">Kirim Pesan</button></div>
+      </form>
+    </div>
+
+    <div class="pub-kartu">
+      <h3>Informasi Kantor &amp; Operasional</h3>
+      <p>Anda juga dapat menghubungi kantor kami langsung melalui kanal di bawah ini.</p>
+      <div class="pub-info-daftar">
+        {% if p.alamat %}
+        <div class="pub-info-baris">
+          <div>
+            <strong>Alamat Kantor</strong>
+            <span>{{ p.alamat }}{% if p.kota %}, {{ p.kota }}{% endif %}</span>
+          </div>
+        </div>
+        {% endif %}
+        {% if p.jam_kerja %}
+        <div class="pub-info-baris">
+          <div>
+            <strong>Jam Operasional</strong>
+            <span>{{ p.jam_kerja }}</span>
+          </div>
+        </div>
+        {% endif %}
+        {% if p.email %}
+        <div class="pub-info-baris">
+          <div>
+            <strong>Email Resmi</strong>
+            <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+          </div>
+        </div>
+        {% endif %}
+        {% if p.telepon %}
+        <div class="pub-info-baris">
+          <div>
+            <strong>Telepon</strong>
+            <span>{{ p.telepon }}</span>
+          </div>
+        </div>
+        {% endif %}
+        {% if p.whatsapp %}
+        <div class="pub-info-baris">
+          <div>
+            <strong>WhatsApp Bisnis</strong>
+            <a class="pub-btn sekunder" href="https://wa.me/{{ p.whatsapp }}" target="_blank" rel="noopener">Chat via WhatsApp →</a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

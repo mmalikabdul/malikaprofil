@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block judul %}Statistik kunjungan{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Statistik kunjungan situs</h1>
+    <p class="sub">Ringkasan kunjungan 14 hari terakhir tanpa pelacak pihak ketiga.</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:beranda_publik' %}" target="_blank" rel="noopener">Lihat situs publik ↗</a>
+  </div>
+</div>
+
+<section class="kartu">
+  <span class="sub">Total kunjungan 14 hari terakhir</span>
+  <p class="angka-besar">{{ total_14 }}</p>
+</section>
+
+<div class="grid-2">
+  <section class="kartu tabel-wadah">
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th class="angka-kanan">Kunjungan</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in per_hari %}
+        <tr>
+          <td>{{ r.tanggal|date:"d M Y" }}</td>
+          <td class="angka-kanan">{{ r.total }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="2" class="kosong-sel">Belum ada data kunjungan.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="kartu tabel-wadah">
+    <table>
+      <thead>
+        <tr>
+          <th>Halaman paling sering dibuka</th>
+          <th class="angka-kanan">Kunjungan</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in per_halaman %}
+        <tr>
+          <td><code>{{ r.halaman }}</code></td>
+          <td class="angka-kanan">{{ r.total }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="2" class="kosong-sel">Belum ada data halaman.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

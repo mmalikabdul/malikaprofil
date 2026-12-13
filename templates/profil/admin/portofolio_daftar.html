@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block judul %}Portofolio{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Portofolio &amp; proyek</h1>
+    <p class="sub">{{ daftar|length }} studi kasus tercatat</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:portofolio_publik' %}" target="_blank" rel="noopener">Lihat di situs ↗</a>
+    {% if request.keanggotaan.peran != 'pembaca' %}
+      <a class="btn utama" href="{% url 'profil:portofolio_tambah' %}">Tambah portofolio</a>
+    {% endif %}
+  </div>
+</div>
+{% if daftar %}
+<div class="kartu tabel-wadah">
+  <table>
+    <thead>
+      <tr>
+        <th>Proyek</th>
+        <th>Sektor</th>
+        <th>Tahun</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for x in daftar %}
+      <tr>
+        <td>
+          <strong>{{ x.judul }}</strong>
+          {% if x.unggulan %}<span class="lencana">Beranda</span>{% endif %}
+          <div class="sub">{{ x.ringkasan|truncatechars:90 }}</div>
+        </td>
+        <td>{{ x.sektor|default:"—" }}</td>
+        <td class="nowrap">{{ x.tahun|default:"—" }}</td>
+        <td class="nowrap">
+          {% if x.aktif %}<span class="lencana lencana-sukses">Tayang</span>{% else %}<span class="lencana lencana-netral">Disembunyikan</span>{% endif %}
+        </td>
+        <td class="nowrap">
+          {% if request.keanggotaan.peran != 'pembaca' %}
+          <div class="aksi-sel">
+            <a class="btn kecil" href="{% url 'profil:portofolio_ubah' x.pk %}">Ubah</a>
+            <form method="post" action="{% url 'profil:portofolio_hapus' x.pk %}" data-konfirmasi="Hapus portofolio '{{ x.judul }}'?">
+              {% csrf_token %}
+              <button class="btn kecil bahaya">Hapus</button>
+            </form>
+          </div>
+          {% else %}
+          <span class="sub">Hanya baca</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="kosong">
+  <p>Belum ada portofolio.</p>
+  {% if request.keanggotaan.peran != 'pembaca' %}
+    <a class="btn utama" href="{% url 'profil:portofolio_tambah' %}">Tambah portofolio pertama</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

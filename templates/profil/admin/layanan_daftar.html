@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block judul %}Layanan{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Layanan &amp; produk</h1>
+    <p class="sub">{{ daftar|length }} layanan{% if q %} cocok dengan “{{ q }}”{% endif %}</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:layanan_publik' %}" target="_blank" rel="noopener">Lihat di situs ↗</a>
+    {% if request.keanggotaan.bisa_ubah or request.keanggotaan.peran != 'pembaca' %}
+      <a class="btn utama" href="{% url 'profil:layanan_tambah' %}">Tambah layanan</a>
+    {% endif %}
+  </div>
+</div>
+<form method="get" class="cari" role="search">
+  <label class="sr" for="q">Cari layanan</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Cari judul, kategori, atau ringkasan">
+  <button class="btn">Cari</button>
+</form>
+{% if daftar %}
+<div class="kartu tabel-wadah">
+  <table>
+    <thead>
+      <tr>
+        <th>Urut</th>
+        <th>Judul layanan</th>
+        <th>Kategori</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for x in daftar %}
+      <tr>
+        <td class="nowrap">{{ x.urutan }}</td>
+        <td>
+          <strong>{{ x.judul }}</strong>
+          <div class="sub">{{ x.ringkasan|truncatechars:95 }}</div>
+        </td>
+        <td class="nowrap">{{ x.kategori|default:"—" }}</td>
+        <td class="nowrap">
+          {% if x.aktif %}<span class="lencana lencana-sukses">Aktif</span>{% else %}<span class="lencana lencana-netral">Disembunyikan</span>{% endif %}
+        </td>
+        <td class="nowrap">
+          {% if request.keanggotaan.peran != 'pembaca' %}
+          <div class="aksi-sel">
+            <a class="btn kecil" href="{% url 'profil:layanan_ubah' x.pk %}">Ubah</a>
+            <form method="post" action="{% url 'profil:layanan_hapus' x.pk %}" data-konfirmasi="Hapus layanan '{{ x.judul }}'?">
+              {% csrf_token %}
+              <button class="btn kecil bahaya">Hapus</button>
+            </form>
+          </div>
+          {% else %}
+          <span class="sub">Hanya baca</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="kosong">
+  {% if q %}
+    <p>Tidak ada layanan yang cocok dengan “{{ q }}”.</p>
+    <a class="btn" href="{% url 'profil:layanan_daftar' %}">Hapus pencarian</a>
+  {% else %}
+    <p>Belum ada layanan yang ditambahkan.</p>
+    {% if request.keanggotaan.peran != 'pembaca' %}
+      <a class="btn utama" href="{% url 'profil:layanan_tambah' %}">Tambah layanan pertama</a>
+    {% endif %}
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

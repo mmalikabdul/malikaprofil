@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block judul %}Berita &amp; pengumuman{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Berita &amp; pengumuman</h1>
+    <p class="sub">{{ daftar|length }} tulisan (terbit &amp; draf)</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:berita_publik' %}" target="_blank" rel="noopener">Lihat di situs ↗</a>
+    {% if request.keanggotaan.peran != 'pembaca' %}
+      <a class="btn utama" href="{% url 'profil:berita_tambah' %}">Tulis berita</a>
+    {% endif %}
+  </div>
+</div>
+{% if daftar %}
+<div class="kartu tabel-wadah">
+  <table>
+    <thead>
+      <tr>
+        <th>Judul</th>
+        <th>Kategori</th>
+        <th>Status</th>
+        <th>Tanggal terbit</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for x in daftar %}
+      <tr>
+        <td>
+          <strong>{{ x.judul }}</strong>
+          <div class="sub">{{ x.ringkasan|truncatechars:90 }}</div>
+        </td>
+        <td class="nowrap">{{ x.kategori|default:"—" }}</td>
+        <td class="nowrap">
+          {% if x.status == 'terbit' %}
+            <span class="lencana lencana-sukses">Terbit</span>
+          {% else %}
+            <span class="lencana lencana-peringatan">Draf</span>
+          {% endif %}
+        </td>
+        <td class="nowrap">{% if x.terbit_pada %}{{ x.terbit_pada|date:"d M Y" }}{% else %}—{% endif %}</td>
+        <td class="nowrap">
+          <div class="aksi-sel">
+            {% if x.status == 'terbit' %}
+              <a class="btn kecil" href="{% url 'profil:berita_detail' x.slug %}" target="_blank" rel="noopener">Baca ↗</a>
+            {% endif %}
+            {% if request.keanggotaan.peran != 'pembaca' %}
+              <a class="btn kecil" href="{% url 'profil:berita_ubah' x.pk %}">Ubah</a>
+              <form method="post" action="{% url 'profil:berita_hapus' x.pk %}" data-konfirmasi="Hapus berita '{{ x.judul }}'?">
+                {% csrf_token %}
+                <button class="btn kecil bahaya">Hapus</button>
+              </form>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="kosong">
+  <p>Belum ada berita atau pengumuman.</p>
+  {% if request.keanggotaan.peran != 'pembaca' %}
+    <a class="btn utama" href="{% url 'profil:berita_tambah' %}">Tulis berita pertama</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

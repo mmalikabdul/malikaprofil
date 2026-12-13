@@ -1,0 +1,82 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id" data-tema="{{ p.tema|default:'biru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{{ p.nama_perusahaan }}{% endblock %}</title>
+  <meta name="description" content="{% block deskripsi %}{{ p.meta_deskripsi|default:p.tagline }}{% endblock %}">
+  <link rel="canonical" href="{{ kanonik }}">
+  <meta property="og:title" content="{% block og_judul %}{{ p.nama_perusahaan }}{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}{{ p.meta_deskripsi|default:p.tagline }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="{% static 'css/publik.css' %}">
+  <script src="{% static 'js/publik.js' %}" defer></script>
+</head>
+<body>
+{% if mode_demo %}
+<div class="pita-demo">
+  <div class="wrap">
+    <span><b>Mode Demo MalikaProfil</b> · Contoh situs perusahaan <em>{{ p.nama_perusahaan }}</em>. Ubah konten &amp; tema langsung dari panel admin.</span>
+    <a href="{% url 'inti:beranda' %}">Buka Panel Admin →</a>
+  </div>
+</div>
+{% endif %}
+
+<header class="pub-header">
+  <div class="wrap">
+    <a class="pub-merek" href="{% url 'profil:beranda_publik' %}">
+      <span class="pub-tanda" aria-hidden="true">{{ p.inisial_merek }}</span>
+      <span>{{ p.nama_perusahaan }}</span>
+    </a>
+    <button class="pub-menu-btn" id="pub-menu-btn" type="button" aria-controls="pub-nav" aria-expanded="false">Menu</button>
+    <nav class="pub-nav" id="pub-nav" aria-label="Navigasi utama">
+      <a href="{% url 'profil:beranda_publik' %}"{% if menu_aktif == 'beranda' %} aria-current="page"{% endif %}>Beranda</a>
+      <a href="{% url 'profil:tentang_publik' %}"{% if menu_aktif == 'tentang' %} aria-current="page"{% endif %}>Tentang</a>
+      <a href="{% url 'profil:layanan_publik' %}"{% if menu_aktif == 'layanan' %} aria-current="page"{% endif %}>Layanan</a>
+      <a href="{% url 'profil:portofolio_publik' %}"{% if menu_aktif == 'portofolio' %} aria-current="page"{% endif %}>Portofolio</a>
+      <a href="{% url 'profil:lacak_publik' %}"{% if menu_aktif == 'lacak' %} aria-current="page"{% endif %}>Lacak</a>
+      <a href="{% url 'profil:berita_publik' %}"{% if menu_aktif == 'berita' %} aria-current="page"{% endif %}>Berita</a>
+      <a class="pub-cta" href="{% url 'profil:hubungi_publik' %}">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">{% block isi %}{% endblock %}</main>
+
+<footer class="pub-footer">
+  <div class="wrap">
+    <div class="pub-footer-grid">
+      <div>
+        <h3>{{ p.nama_perusahaan }}</h3>
+        <p>{{ p.tagline }}</p>
+        {% if p.alamat %}<p>{{ p.alamat }}{% if p.kota %}, {{ p.kota }}{% endif %}</p>{% endif %}
+      </div>
+      <div>
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="{% url 'profil:tentang_publik' %}">Tentang Kami</a></li>
+          <li><a href="{% url 'profil:layanan_publik' %}">Layanan</a></li>
+          <li><a href="{% url 'profil:portofolio_publik' %}">Portofolio</a></li>
+          <li><a href="{% url 'profil:lacak_publik' %}">Lacak Pengiriman</a></li>
+          <li><a href="{% url 'profil:berita_publik' %}">Berita</a></li>
+          <li><a href="{% url 'profil:hubungi_publik' %}">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          {% if p.telepon %}<li>Telp: {{ p.telepon }}</li>{% endif %}
+          {% if p.email %}<li><a href="mailto:{{ p.email }}">{{ p.email }}</a></li>{% endif %}
+          {% if p.whatsapp %}<li><a href="https://wa.me/{{ p.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
+          {% if p.jam_kerja %}<li>{{ p.jam_kerja }}</li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="pub-footer-bawah">
+      <span>&copy; {% now "Y" %} {{ p.nama_perusahaan }}</span>
+      <span><a href="{% url 'inti:beranda' %}">Panel Admin</a> · <a href="{% url 'profil:sitemap_xml' %}">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block judul %}Pengiriman &amp; Resi{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Pengiriman &amp; pelacakan resi</h1>
+    <p class="sub">{{ daftar|length }} resi tercatat{% if q %} cocok dengan “{{ q }}”{% endif %}</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:lacak_publik' %}" target="_blank" rel="noopener">Halaman Lacak ↗</a>
+    {% if request.keanggotaan.peran != 'pembaca' %}
+      <a class="btn utama" href="{% url 'profil:pengiriman_tambah' %}">Tambah resi</a>
+    {% endif %}
+  </div>
+</div>
+<form method="get" class="cari" role="search">
+  <label class="sr" for="q">Cari resi</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Cari nomor resi, asal, atau tujuan">
+  <button class="btn">Cari</button>
+</form>
+{% if daftar %}
+<div class="kartu tabel-wadah">
+  <table>
+    <thead>
+      <tr>
+        <th>Nomor Resi</th>
+        <th>Rute</th>
+        <th>Status</th>
+        <th>Lokasi Terkini</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for x in daftar %}
+      <tr>
+        <td class="nowrap">
+          <strong>{{ x.nomor_resi }}</strong>
+          <div class="sub">{{ x.layanan }}</div>
+        </td>
+        <td>{{ x.pengirim }} → {{ x.penerima }}</td>
+        <td class="nowrap">
+          {% if x.status == 'terkirim' %}
+            <span class="lencana lencana-sukses">{{ x.get_status_display }}</span>
+          {% elif x.status == 'transit' or x.status == 'perjalanan' %}
+            <span class="lencana">{{ x.get_status_display }}</span>
+          {% else %}
+            <span class="lencana lencana-peringatan">{{ x.get_status_display }}</span>
+          {% endif %}
+        </td>
+        <td>{{ x.lokasi_terkini|default:"—" }}</td>
+        <td class="nowrap">
+          <div class="aksi-sel">
+            <a class="btn kecil" href="{% url 'profil:lacak_publik' %}?resi={{ x.nomor_resi|urlencode }}" target="_blank" rel="noopener">Lacak ↗</a>
+            {% if request.keanggotaan.peran != 'pembaca' %}
+              <a class="btn kecil" href="{% url 'profil:pengiriman_ubah' x.pk %}">Ubah</a>
+              <form method="post" action="{% url 'profil:pengiriman_hapus' x.pk %}" data-konfirmasi="Hapus resi '{{ x.nomor_resi }}'?">
+                {% csrf_token %}
+                <button class="btn kecil bahaya">Hapus</button>
+              </form>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="kosong">
+  {% if q %}
+    <p>Tidak ada pengiriman yang cocok dengan “{{ q }}”.</p>
+    <a class="btn" href="{% url 'profil:pengiriman_daftar' %}">Hapus pencarian</a>
+  {% else %}
+    <p>Belum ada data pengiriman.</p>
+    {% if request.keanggotaan.peran != 'pembaca' %}
+      <a class="btn utama" href="{% url 'profil:pengiriman_tambah' %}">Tambah resi pertama</a>
+    {% endif %}
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

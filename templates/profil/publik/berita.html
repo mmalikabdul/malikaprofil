@@ -1,0 +1,40 @@
+{% extends "profil/publik/base_publik.html" %}
+{% block judul %}Berita &amp; Pengumuman — {{ p.nama_perusahaan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pub-eyebrow">Informasi &amp; Wawasan</span>
+    <h1>Berita &amp; Pengumuman</h1>
+    <p>Pembaruan rute, fasilitas operasional, serta artikel praktis seputar manajemen logistik dan rantai pasok.</p>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap">
+    {% if halaman.object_list %}
+    <div class="pub-grid-3">
+      {% for b in halaman %}
+      <article class="pub-kartu">
+        <span class="pub-tag">{{ b.kategori }}</span>
+        <div class="pub-meta">{% if b.terbit_pada %}{{ b.terbit_pada|date:"d M Y" }}{% endif %}</div>
+        <h3><a href="{% url 'profil:berita_detail' b.slug %}">{{ b.judul }}</a></h3>
+        <p>{{ b.ringkasan }}</p>
+        <div class="pub-kartu-bawah">
+          <a href="{% url 'profil:berita_detail' b.slug %}">Baca artikel →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if halaman.has_other_pages %}
+    <nav class="pub-hero-aksi" aria-label="Navigasi halaman berita">
+      {% if halaman.has_previous %}<a class="pub-btn sekunder" href="?hal={{ halaman.previous_page_number }}">← Sebelumnya</a>{% endif %}
+      {% if halaman.has_next %}<a class="pub-btn sekunder" href="?hal={{ halaman.next_page_number }}">Berikutnya →</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <p>Belum ada berita yang diterbitkan.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

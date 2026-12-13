@@ -1,0 +1,41 @@
+{% extends "profil/publik/base_publik.html" %}
+{% block judul %}{{ a.judul }} — {{ p.nama_perusahaan }}{% endblock %}
+{% block deskripsi %}{{ a.ringkasan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap-sempit">
+    <span class="pub-eyebrow">{{ a.kategori }}</span>
+    <h1>{{ a.judul }}</h1>
+    <p>{% if a.terbit_pada %}Diterbitkan {{ a.terbit_pada|date:"d F Y" }}{% endif %}</p>
+  </div>
+</section>
+
+<article class="pub-sec">
+  <div class="wrap-sempit pub-prosa">
+    {% for par in a.paragraf %}
+    <p>{{ par }}</p>
+    {% endfor %}
+    <p><a class="pub-tautan-panah" href="{% url 'profil:berita_publik' %}">← Kembali ke daftar berita</a></p>
+  </div>
+</article>
+
+{% if lain %}
+<section class="pub-sec lembut">
+  <div class="wrap">
+    <div class="pub-sec-kepala">
+      <h2>Berita lainnya</h2>
+    </div>
+    <div class="pub-grid-3">
+      {% for b in lain %}
+      <article class="pub-kartu">
+        <span class="pub-tag">{{ b.kategori }}</span>
+        <h3><a href="{% url 'profil:berita_detail' b.slug %}">{{ b.judul }}</a></h3>
+        <p>{{ b.ringkasan }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

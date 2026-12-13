@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block judul %}Beranda{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>{{ org.nama }}</h1>
+    <p class="sub">Peran Anda: {{ keanggotaan.get_peran_display }} · {{ jumlah_anggota }} anggota</p>
+  </div>
+  <div class="aksi">
+    <a class="btn utama" href="{% url 'profil:beranda_publik' %}" target="_blank" rel="noopener">Lihat situs publik ↗</a>
+  </div>
+</div>
+
+{% if kpi %}
+<section class="kpi-grid" aria-label="Ringkasan situs">
+  <a class="kpi-kartu" href="{% url 'profil:layanan_daftar' %}">
+    <span class="kpi-label">Layanan aktif</span>
+    <span class="kpi-nilai">{{ kpi.layanan }}</span>
+    <span class="kpi-ket">Tayang di situs publik</span>
+  </a>
+  <a class="kpi-kartu" href="{% url 'profil:pengiriman_daftar' %}">
+    <span class="kpi-label">Resi pengiriman</span>
+    <span class="kpi-nilai">{{ kpi.pengiriman }}</span>
+    <span class="kpi-ket">Tersedia di menu Lacak</span>
+  </a>
+  <a class="kpi-kartu" href="{% url 'profil:pesan_daftar' %}?status=baru">
+    <span class="kpi-label">Pesan baru</span>
+    <span class="kpi-nilai">{{ kpi.pesan_baru }}</span>
+    <span class="kpi-ket">Menunggu tindak lanjut</span>
+  </a>
+  <a class="kpi-kartu" href="{% url 'profil:statistik_admin' %}">
+    <span class="kpi-label">Kunjungan 14 hari</span>
+    <span class="kpi-nilai">{{ kpi.kunjungan_14 }}</span>
+    <span class="kpi-ket">Tanpa pelacak pihak ketiga</span>
+  </a>
+</section>
+{% endif %}
+
+<section class="grid-modul">
+  {% for label, nama_url, ket in modul %}
+  <a class="kartu kartu-modul" href="{% url nama_url %}"><strong>{{ label }}</strong><span>{{ ket }}</span></a>
+  {% endfor %}
+  {% if keanggotaan.peran == 'pemilik' or keanggotaan.peran == 'admin' %}
+  <a class="kartu kartu-modul" href="{% url 'inti:anggota' %}"><strong>Anggota</strong><span>Undang tim dan atur peran.</span></a>
+  {% endif %}
+</section>
+{% if aktivitas %}
+<section class="kartu">
+  <h2>Aktivitas terbaru</h2>
+  <ul class="daftar-aktivitas">
+    {% for a in aktivitas %}<li><time datetime="{{ a.waktu|date:'c' }}">{{ a.waktu|date:"d M H:i" }}</time> <span>{{ a.pengguna_email|default:"sistem" }}</span> {{ a.ringkasan }}</li>{% endfor %}
+  </ul>
+  <p><a href="{% url 'inti:log_audit' %}">Lihat semua log audit</a></p>
+</section>
+{% endif %}
+{% endblock %}

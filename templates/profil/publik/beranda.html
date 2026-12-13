@@ -1,0 +1,350 @@
+{% extends "profil/publik/base_publik.html" %}
+{% load static %}
+{% block judul %}{{ p.nama_perusahaan }} — {{ p.tagline }}{% endblock %}
+{% block isi %}
+<section class="pub-hero">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap pub-hero-grid">
+    <div>
+      <span class="pub-eyebrow">Logistik &amp; Distribusi Nasional</span>
+      <h1>{{ p.nama_perusahaan }}</h1>
+      <p class="pub-hero-sub">{{ p.deskripsi_singkat|default:p.tagline }}</p>
+      <div class="pub-hero-aksi">
+        <a class="pub-btn" href="{% url 'profil:hubungi_publik' %}">Minta Penawaran</a>
+        <a class="pub-btn sekunder" href="{% url 'profil:layanan_publik' %}">Lihat Layanan</a>
+      </div>
+      <div class="pub-hero-angka">
+        <div>
+          <strong>{{ p.angka_1_nilai }}</strong>
+          <span>{{ p.angka_1_label }}</span>
+        </div>
+        <div>
+          <strong>{{ p.angka_2_nilai }}</strong>
+          <span>{{ p.angka_2_label }}</span>
+        </div>
+        <div>
+          <strong>{{ p.angka_3_nilai }}</strong>
+          <span>{{ p.angka_3_label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-lacak-kartu">
+      <div class="pub-lacak-kepala">
+        <h2>Lacak Pengiriman</h2>
+        <span class="pub-status-titik" aria-hidden="true"></span>
+      </div>
+      <p class="pub-lacak-sub">Masukkan nomor resi atau kontainer untuk melihat posisi armada dan status kiriman terbaru.</p>
+      <form class="pub-lacak-form" method="get" action="{% url 'profil:lacak_publik' %}">
+        <label class="sr" for="resi-hero">Nomor resi</label>
+        <input id="resi-hero" type="search" name="resi" placeholder="Contoh: MLL-2026-001" required>
+        <button class="pub-btn" type="submit">Lacak</button>
+      </form>
+      {% if contoh_resi %}
+      <div class="pub-chip-baris">
+        <span>Coba resi:</span>
+        {% for r in contoh_resi %}
+        <a class="pub-chip" href="{% url 'profil:lacak_publik' %}?resi={{ r|urlencode }}">{{ r }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="pub-lacak-bawah">
+        <span>Pemantauan darat, laut, &amp; rantai dingin 24/7</span>
+        <a href="{% url 'profil:lacak_publik' %}">Buka halaman lacak →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pub-trust" aria-label="Standar mutu dan kepatuhan">
+  <div class="wrap pub-trust-grid">
+    <div class="pub-trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Standar Mutu ISO 9001:2015</span>
+    </div>
+    <div class="pub-trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span>Pelacakan Armada GPS 24/7</span>
+    </div>
+    <div class="pub-trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+      <span>Bukti Serah Terima Digital</span>
+    </div>
+    <div class="pub-trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>Opsi Asuransi Kargo Penuh</span>
+    </div>
+  </div>
+</section>
+
+{% if layanan %}
+<section class="pub-sec">
+  <div class="wrap">
+    <div class="pub-sec-kepala">
+      <div>
+        <span class="pub-eyebrow">Layanan Utama</span>
+        <h2>Solusi rantai pasok sesuai skala usaha</h2>
+        <p>Dari pengiriman rutin antarkota hingga kontrak pergudangan dan distribusi multi-cabang.</p>
+      </div>
+      <a class="pub-tautan-panah" href="{% url 'profil:layanan_publik' %}">Semua layanan →</a>
+    </div>
+    <div class="pub-grid-3">
+      {% for x in layanan %}
+      <article class="pub-kartu">
+        <div class="pub-ikon-kotak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <span class="pub-tag">{{ x.kategori }}</span>
+        <h3>{{ x.judul }}</h3>
+        <p>{{ x.ringkasan }}</p>
+        <div class="pub-kartu-bawah">
+          <a href="{% url 'profil:hubungi_publik' %}?layanan={{ x.judul|urlencode }}">Tanyakan tarif →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="pub-sec lembut">
+  <div class="wrap pub-split">
+    <div class="pub-split-foto">
+      <img src="{% static 'img/gudang-modern.jpg' %}" alt="Fasilitas gudang distribusi modern {{ p.nama_perusahaan }}" width="1024" height="768" loading="lazy">
+    </div>
+    <div>
+      <span class="pub-eyebrow">Keunggulan Operasional</span>
+      <h2>Dirancang agar jadwal pasokan Anda tidak pernah terhambat</h2>
+      <p>Tim operasional kami mengelola perencanaan rute, pemeriksaan muatan, hingga pelaporan berkala untuk klien manufaktur, ritel, dan kesehatan.</p>
+      <ul class="pub-daftar-pilar">
+        <li>
+          <div class="pub-ikon-kotak" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          </div>
+          <div>
+            <strong>SLA Jadwal yang Terukur</strong>
+            <span>Laporan ketepatan waktu bulanan yang transparan dan bisa diaudit langsung oleh tim pengadaan Anda.</span>
+          </div>
+        </li>
+        <li>
+          <div class="pub-ikon-kotak" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <strong>Integrasi Gudang &amp; Armada Sendiri</strong>
+            <span>Satu penanggung jawab dari penyimpanan stok, sortir pesanan, hingga bongkar muat di tujuan akhir.</span>
+          </div>
+        </li>
+        <li>
+          <div class="pub-ikon-kotak" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <strong>Satu PIC Khusus per Akun Korporat</strong>
+            <span>Respon cepat di hari kerja tanpa harus mengulang informasi setiap kali ada pengiriman mendadak.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap">
+    <div class="pub-sec-kepala tengah">
+      <span class="pub-eyebrow">Alur Kerja</span>
+      <h2>Empat langkah sederhana mulai pengiriman</h2>
+      <p>Proses administrasi yang ringkas agar barang Anda segera berangkat sesuai jadwal produksi.</p>
+    </div>
+    <div class="pub-grid-4">
+      <div class="pub-kartu">
+        <span class="pub-langkah-no">01</span>
+        <h3>Konsultasi Rute</h3>
+        <p>Sampaikan kota asal, tujuan, dimensi muatan, serta jadwal target melalui formulir atau WhatsApp.</p>
+      </div>
+      <div class="pub-kartu">
+        <span class="pub-langkah-no">02</span>
+        <h3>Penawaran &amp; SLA</h3>
+        <p>Tim kami menyiapkan rincian tarif, estimasi waktu tempuh, dan opsi perlindungan kargo yang jelas.</p>
+      </div>
+      <div class="pub-kartu">
+        <span class="pub-langkah-no">03</span>
+        <h3>Penjemputan &amp; Pantau</h3>
+        <p>Armada menjemput muatan sesuai jadwal; status perjalanan dipantau hingga tiba di gudang penerima.</p>
+      </div>
+      <div class="pub-kartu">
+        <span class="pub-langkah-no">04</span>
+        <h3>Bukti Serah Terima</h3>
+        <p>Dokumen surat jalan bertanda tangan dan laporan rekap dikirim segera setelah bongkar muat selesai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if portofolio %}
+<section class="pub-sec lembut">
+  <div class="wrap">
+    <div class="pub-sec-kepala">
+      <div>
+        <span class="pub-eyebrow">Studi Kasus</span>
+        <h2>Proyek distribusi yang telah kami tangani</h2>
+        <p>Cuplikan hasil operasional bersama mitra di sektor manufaktur, ritel, dan kesehatan.</p>
+      </div>
+      <a class="pub-tautan-panah" href="{% url 'profil:portofolio_publik' %}">Semua portofolio →</a>
+    </div>
+    <div class="pub-grid-3">
+      {% for x in portofolio %}
+      <article class="pub-kartu">
+        <span class="pub-tag">{{ x.sektor|default:x.kategori }} · {{ x.tahun }}</span>
+        <h3>{{ x.judul }}</h3>
+        <p>{{ x.ringkasan }}</p>
+        {% if x.hasil %}
+        <div class="pub-hasil"><strong>Hasil:</strong> {{ x.hasil }}</div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="pub-sec">
+  <div class="wrap">
+    <div class="pub-sec-kepala">
+      <div>
+        <span class="pub-eyebrow">Penilaian Mitra</span>
+        <h2>Apa kata tim operasional &amp; pengadaan mitra kami</h2>
+        <p>Evaluasi berkala dari perusahaan manufaktur, pangan, dan ritel yang bermitra jangka panjang.</p>
+      </div>
+      <div class="pub-rating-ringkas" aria-label="Rata-rata penilaian 4,9 dari 5">
+        <strong>4,9 / 5,0</strong>
+        <span>· Evaluasi kepuasan mitra B2B</span>
+      </div>
+    </div>
+    <div class="pub-grid-3">
+      <article class="pub-kartu">
+        <div class="pub-bintang" aria-label="5 dari 5 bintang">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+        </div>
+        <p class="pub-kutipan">“Sejak pengiriman rutin Cikarang–Surabaya ditangani {{ p.nama_perusahaan }}, jadwal bongkar di gudang cabang jauh lebih konsisten dan laporan surat jalan balik selalu rapi.”</p>
+        <div class="pub-penulis">
+          <span class="pub-inisial" aria-hidden="true">AS</span>
+          <div>
+            <strong>Arif Setiawan</strong>
+            <span>Kepala Logistik · Industri Makanan &amp; Minuman (Contoh Mitra)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub-kartu">
+        <div class="pub-bintang" aria-label="5 dari 5 bintang">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+        </div>
+        <p class="pub-kutipan">“Pengelolaan gudang rantai dingin dan pengiriman pagi ke jaringan dapur kami berjalan tanpa kendala suhu. Tim PIC-nya sangat tanggap saat ada penyesuaian kuota mendadak.”</p>
+        <div class="pub-penulis">
+          <span class="pub-inisial" aria-hidden="true">NP</span>
+          <div>
+            <strong>Nadia Pratiwi</strong>
+            <span>Manajer Rantai Pasok · Sektor Pangan &amp; Horeka (Contoh Mitra)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub-kartu">
+        <div class="pub-bintang" aria-label="5 dari 5 bintang">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 0 0-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 0 0-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 0 0-.364-1.118L2.063 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.96z"/></svg>
+        </div>
+        <p class="pub-kutipan">“Pengiriman kontainer material proyek ke Kalimantan tiba tepat jadwal tanpa biaya inap pelabuhan. Transparansi estimasi biaya di awal sangat membantu tim pengadaan.”</p>
+        <div class="pub-penulis">
+          <span class="pub-inisial" aria-hidden="true">DH</span>
+          <div>
+            <strong>Darmawan Hakim</strong>
+            <span>Koordinator Pengadaan · Kontraktor Infrastruktur (Contoh Mitra)</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% if berita %}
+<section class="pub-sec lembut">
+  <div class="wrap">
+    <div class="pub-sec-kepala">
+      <div>
+        <span class="pub-eyebrow">Berita &amp; Pengumuman</span>
+        <h2>Kabar terbaru dari jaringan operasional kami</h2>
+      </div>
+      <a class="pub-tautan-panah" href="{% url 'profil:berita_publik' %}">Semua berita →</a>
+    </div>
+    <div class="pub-grid-3">
+      {% for b in berita %}
+      <article class="pub-kartu">
+        <span class="pub-tag">{{ b.kategori }}</span>
+        <div class="pub-meta">{% if b.terbit_pada %}{{ b.terbit_pada|date:"d M Y" }}{% endif %}</div>
+        <h3><a href="{% url 'profil:berita_detail' b.slug %}">{{ b.judul }}</a></h3>
+        <p>{{ b.ringkasan }}</p>
+        <div class="pub-kartu-bawah">
+          <a href="{% url 'profil:berita_detail' b.slug %}">Baca selengkapnya →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="pub-sec">
+  <div class="wrap">
+    <div class="pub-sec-kepala tengah">
+      <span class="pub-eyebrow">Pertanyaan Umum</span>
+      <h2>Hal yang sering ditanyakan calon mitra</h2>
+    </div>
+    <div class="pub-faq">
+      <details>
+        <summary>Apakah melayani pengiriman rutin dengan skema kontrak bulanan?</summary>
+        <p>Ya. Sebagian besar klien B2B kami menggunakan skema kontrak bulanan dengan tarif tetap per rute, termin pembayaran korporat, dan laporan ketepatan jadwal tiap akhir bulan.</p>
+      </details>
+      <details>
+        <summary>Kota mana saja yang masuk jaringan distribusi reguler?</summary>
+        <p>Kami melayani koridor utama Jawa, Sumatra, Kalimantan, Sulawesi, dan Bali–Nusa Tenggara baik melalui jalur darat FTL/LTL maupun peti kemas laut antarpulau.</p>
+      </details>
+      <details>
+        <summary>Apakah tersedia gudang transit sekaligus jasa pengepakan ulang?</summary>
+        <p>Tersedia. Fasilitas gudang kami mendukung penyimpanan palet, pengelolaan stok FIFO/FEFO, sortir per cabang, hingga pelabelan sebelum armada diberangkatkan.</p>
+      </details>
+      <details>
+        <summary>Berapa lama waktu respon untuk permintaan penawaran tarif?</summary>
+        <p>Untuk rute reguler, estimasi penawaran kami kirim dalam 1 hari kerja sejak rincian asal, tujuan, dan volume muatan diterima.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="pub-cta-band">
+  <div class="wrap pub-cta-kotak">
+    <div>
+      <h2>Siap merapikan jadwal distribusi perusahaan Anda?</h2>
+      <p>Diskusikan kebutuhan rute, volume pengiriman, atau sewa gudang bersama tim kami tanpa biaya konsultasi.</p>
+    </div>
+    <div class="pub-cta-aksi">
+      <a class="pub-btn putih" href="{% url 'profil:hubungi_publik' %}">Minta Penawaran</a>
+      {% if p.whatsapp %}
+      <a class="pub-btn garis-putih" href="https://wa.me/{{ p.whatsapp }}" target="_blank" rel="noopener">Chat WhatsApp</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

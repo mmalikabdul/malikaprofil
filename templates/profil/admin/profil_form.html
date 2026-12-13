@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block judul %}Profil situs publik{% endblock %}
+{% block isi %}
+<div class="kepala">
+  <div>
+    <h1>Profil situs publik</h1>
+    <p class="sub">Identitas perusahaan, hero beranda, kontak, dan tema warna yang tampil di situs publik.</p>
+  </div>
+  <div class="aksi">
+    <a class="btn" href="{% url 'profil:beranda_publik' %}" target="_blank" rel="noopener">Pratinjau situs ↗</a>
+  </div>
+</div>
+<form method="post" class="kartu form-lebar" novalidate>
+  {% csrf_token %}
+  {% include "_form.html" %}
+  <div class="aksi">
+    <button class="btn utama">Simpan perubahan</button>
+    <a class="btn" href="{% url 'inti:beranda' %}">Kembali</a>
+  </div>
+</form>
+{% endblock %}

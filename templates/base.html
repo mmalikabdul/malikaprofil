@@ -1,0 +1,54 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{{ NAMA_APLIKASI }}{% endblock %} · {{ NAMA_APLIKASI }}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body class="{% block kelas_body %}{% endblock %}">
+<a class="lompat" href="#isi">Lompat ke isi</a>
+{% if user.is_authenticated %}
+<header class="atas">
+  <div class="atas-kiri">
+    <a class="merek" href="{% url 'inti:beranda' %}">{{ NAMA_APLIKASI }}</a>
+    {% if daftar_org %}
+    <form method="post" action="{% url 'inti:pilih_org' %}" class="pilih-org">
+      {% csrf_token %}
+      <label class="sr" for="org_id">Organisasi aktif</label>
+      <select id="org_id" name="org_id" data-kirim-otomatis>
+        {% for k in daftar_org %}<option value="{{ k.organisasi_id }}"{% if org and k.organisasi_id == org.id %} selected{% endif %}>{{ k.organisasi.nama }}</option>{% endfor %}
+      </select>
+      <noscript><button class="btn kecil">Pindah</button></noscript>
+    </form>
+    {% endif %}
+  </div>
+  <button class="btn-menu" type="button" aria-expanded="false" aria-controls="nav-utama" data-buka-menu>Menu</button>
+  <nav id="nav-utama" class="nav" aria-label="Menu utama">
+    {% if org %}
+      <a href="{% url 'inti:beranda' %}"{% if request.resolver_match.view_name == 'inti:beranda' %} aria-current="page"{% endif %}>Beranda</a>
+      {% for label, nama_url, ket in MENU_MODUL %}<a href="{% url nama_url %}"{% if request.resolver_match.view_name == nama_url %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      {% if bisa_kelola %}
+        <a href="{% url 'inti:anggota' %}"{% if request.resolver_match.url_name == 'anggota' %} aria-current="page"{% endif %}>Anggota</a>
+        <a href="{% url 'inti:log_audit' %}"{% if request.resolver_match.url_name == 'log_audit' %} aria-current="page"{% endif %}>Log audit</a>
+        <a href="{% url 'inti:pengaturan_org' %}"{% if request.resolver_match.url_name == 'pengaturan_org' %} aria-current="page"{% endif %}>Pengaturan</a>
+      {% endif %}
+      <a href="{% url 'profil:beranda_publik' %}" target="_blank" rel="noopener">Situs publik ↗</a>
+    {% endif %}
+    <span class="nav-pisah"></span>
+    <a href="{% url 'inti:profil' %}" title="{{ user.email }}">{{ user.get_short_name }}</a>
+    <form method="post" action="{% url 'inti:keluar' %}">{% csrf_token %}<button class="tautan">Keluar</button></form>
+  </nav>
+</header>
+{% endif %}
+<main id="isi" class="{% block kelas_main %}isi{% endblock %}">
+  {% if messages %}
+  <div class="pesan-wadah" role="status">
+    {% for m in messages %}<p class="pesan pesan-{{ m.tags }}">{{ m }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  {% block isi %}{% endblock %}
+</main>
+</body>
+</html>

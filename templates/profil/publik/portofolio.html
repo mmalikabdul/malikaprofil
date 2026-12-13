@@ -1,0 +1,45 @@
+{% extends "profil/publik/base_publik.html" %}
+{% block judul %}Portofolio — {{ p.nama_perusahaan }}{% endblock %}
+{% block isi %}
+<section class="pub-kepala">
+  <canvas class="pub-kanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pub-eyebrow">Rekam Jejak</span>
+    <h1>Portofolio &amp; Studi Kasus</h1>
+    <p>Pengalaman kami menangani distribusi rutin, proyek logistik lintas pulau, dan pengelolaan gudang klien.</p>
+  </div>
+</section>
+
+<section class="pub-sec">
+  <div class="wrap">
+    {% if portofolio %}
+    <div class="pub-grid-2">
+      {% for x in portofolio %}
+      <article class="pub-kartu">
+        <span class="pub-tag">{{ x.sektor|default:x.kategori }} · {{ x.tahun }}</span>
+        <h3>{{ x.judul }}</h3>
+        <p>{{ x.ringkasan }}</p>
+        {% if x.hasil %}
+        <div class="pub-hasil"><strong>Hasil terukur:</strong> {{ x.hasil }}</div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Belum ada portofolio yang ditayangkan.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="pub-cta-band">
+  <div class="wrap pub-cta-kotak">
+    <div>
+      <h2>Ingin diskusi studi kasus yang mirip dengan kebutuhan Anda?</h2>
+      <p>Tim kami siap menyiapkan rencana operasional dan estimasi biaya sesuai sektor usaha Anda.</p>
+    </div>
+    <div class="pub-cta-aksi">
+      <a class="pub-btn putih" href="{% url 'profil:hubungi_publik' %}">Hubungi Kami</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
