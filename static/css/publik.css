@@ -102,6 +102,15 @@ a:hover { text-decoration: underline; }
   white-space: nowrap;
 }
 .pita-demo a:hover { background: rgba(255, 255, 255, .22); }
+/* Tablet & ponsel: pita tetap satu baris, kalimat tambahan disembunyikan */
+@media (max-width: 1024px) {
+  .pita-demo .wrap { flex-wrap: nowrap; }
+  .pita-teks { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pita-lanjut { display: none; }
+}
+@media (max-width: 760px) {
+  .pita-rinci { display: none; }
+}
 
 /* Header Sticky Korporat */
 .pub-header {
@@ -127,7 +136,10 @@ a:hover { text-decoration: underline; }
   font-size: 1.02rem;
   letter-spacing: -.015em;
   text-decoration: none;
+  white-space: nowrap;
+  min-width: 0;
 }
+.pub-merek > span:last-child { overflow: hidden; text-overflow: ellipsis; }
 .pub-merek:hover { text-decoration: none; }
 .pub-tanda {
   width: 34px;
@@ -153,6 +165,7 @@ a:hover { text-decoration: underline; }
   padding: .45rem .8rem;
   border-radius: 8px;
   text-decoration: none;
+  white-space: nowrap;
   transition: background .15s ease, color .15s ease;
 }
 .pub-nav a:hover { color: #fff; background: rgba(255, 255, 255, .1); text-decoration: none; }
@@ -176,6 +189,7 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
   font-size: .9rem;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* Tombol */
@@ -924,7 +938,8 @@ a:hover { text-decoration: underline; }
   .pub-footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 720px) {
+/* Menu lipat (hamburger) di bawah 1024px: tablet tegak & ponsel. Di atas itu merek + menu + tombol muat satu baris. */
+@media (max-width: 1024px) {
   .pub-menu-btn { display: inline-flex; }
   .pub-nav {
     display: none;
@@ -942,6 +957,9 @@ a:hover { text-decoration: underline; }
   }
   .pub-nav.terbuka { display: flex; }
   .pub-nav a.pub-cta { margin-left: 0; text-align: center; margin-top: .35rem; }
+}
+
+@media (max-width: 720px) {
   .pub-hero { padding: 2.75rem 0 2.5rem; }
   .pub-sec { padding: 3.25rem 0; }
   .pub-grid-3,
